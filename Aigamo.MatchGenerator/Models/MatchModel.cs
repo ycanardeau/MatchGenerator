@@ -5,7 +5,11 @@ namespace Aigamo.MatchGenerator.Models;
 // the generated extension class, which lives outside the base type, can reference it.
 internal sealed record DerivedType(string Name, string TypeName);
 
-// Name is the target's simple name, used for the generated class name and hint name.
+// ExtensionClassName is the generated class's name: the target's name, prefixed by its
+// containing types for a nested target (Container_MaritalStatusMatchExtensions), so two
+// nested targets with the same name in one namespace (AddProduct.Error, ChangePrice.Error)
+// get two classes. The hint name adds the namespace, so targets with the same name in
+// different namespaces get two files.
 // TypeName is qualified by containing types (Container.MaritalStatus for a nested target)
 // so the generated extension class, which lives outside the target, can reference it.
 [GenerateMatch]
@@ -13,26 +17,28 @@ internal closed record MatchModel
 {
 	public string HintName { get; }
 
-	private MatchModel(string hintName)
+	private MatchModel(string? @namespace, string extensionClassName)
 	{
-		HintName = hintName;
+		HintName = @namespace is null
+			? $"{extensionClassName}.g.cs"
+			: $"{@namespace}.{extensionClassName}.g.cs";
 	}
 
 	internal sealed record Enum(
-		string Name,
+		string ExtensionClassName,
 		string TypeName,
 		string? Namespace,
 		string Accessibility,
 		string[] TypeParameters,
 		string[] Members
-	) : MatchModel($"{Name}{Constants.MatchExtensionClassSuffix}.g.cs");
+	) : MatchModel(Namespace, ExtensionClassName);
 
 	internal sealed record Union(
-		string Name,
+		string ExtensionClassName,
 		string TypeName,
 		string? Namespace,
 		string Accessibility,
 		string[] TypeParameters,
 		DerivedType[] DerivedTypes
-	) : MatchModel($"{Name}{Constants.MatchExtensionClassSuffix}.g.cs");
+	) : MatchModel(Namespace, ExtensionClassName);
 }

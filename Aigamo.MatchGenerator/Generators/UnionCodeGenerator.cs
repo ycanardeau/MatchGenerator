@@ -60,7 +60,7 @@ internal static class UnionCodeGenerator
 
 		sb.AppendLineLF();
 		sb.AppendLineLF(
-			$"{model.Accessibility} static class {model.Name}{Constants.MatchExtensionClassSuffix}"
+			$"{model.Accessibility} static class {model.ExtensionClassName}"
 		);
 		sb.AppendLineLF("{");
 

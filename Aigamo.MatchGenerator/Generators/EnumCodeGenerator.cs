@@ -24,7 +24,7 @@ internal static class EnumCodeGenerator
 
 		sb.AppendLineLF();
 		sb.AppendLineLF(
-			$"{model.Accessibility} static class {model.Name}{Constants.MatchExtensionClassSuffix}"
+			$"{model.Accessibility} static class {model.ExtensionClassName}"
 		);
 		sb.AppendLineLF("{");
 		sb.AppendLineLF("\t[MethodImpl(MethodImplOptions.AggressiveInlining)]");

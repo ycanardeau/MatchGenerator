@@ -424,7 +424,7 @@ public enum Gender
 
 			namespace Test;
 
-			internal static class GenderMatchExtensions
+			internal static class Container_GenderMatchExtensions
 			{
 				[MethodImpl(MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
@@ -466,6 +466,78 @@ public enum Gender
 
 		Assert.Contains(result, x => x.Contains("AMatchExtensions"));
 		Assert.Contains(result, x => x.Contains("BMatchExtensions"));
+	}
+
+	[Fact]
+	public void Generates_For_Nested_Targets_With_The_Same_Name_In_One_Namespace()
+	{
+		var source = """
+			using Aigamo.MatchGenerator;
+
+			namespace Test;
+
+			internal static class AddProduct
+			{
+				[GenerateMatch]
+				public enum Error { InvalidName, InvalidPrice }
+			}
+
+			internal static class ChangePrice
+			{
+				[GenerateMatch]
+				public enum Error { InvalidPrice, ProductNotFound }
+			}
+			""";
+
+		var result = Run(source);
+
+		Assert.Empty(result.Diagnostics);
+		Assert.Equal(
+			["Test.AddProduct_ErrorMatchExtensions.g.cs", "Test.ChangePrice_ErrorMatchExtensions.g.cs"],
+			result.Results.Single().GeneratedSources
+				.Select(x => x.HintName)
+				.Where(x => x.EndsWith("MatchExtensions.g.cs"))
+				.Order()
+		);
+		Assert.Contains(
+			result.GeneratedTrees,
+			x => x.GetText().ToString().Contains("internal static class AddProduct_ErrorMatchExtensions")
+		);
+		Assert.Contains(
+			result.GeneratedTrees,
+			x => x.GetText().ToString().Contains("internal static class ChangePrice_ErrorMatchExtensions")
+		);
+	}
+
+	[Fact]
+	public void Generates_For_Targets_With_The_Same_Name_In_Different_Namespaces()
+	{
+		var source = """
+			using Aigamo.MatchGenerator;
+
+			namespace Catalog
+			{
+				[GenerateMatch]
+				public enum Error { InvalidName }
+			}
+
+			namespace Ordering
+			{
+				[GenerateMatch]
+				public enum Error { NoLines }
+			}
+			""";
+
+		var result = Run(source);
+
+		Assert.Empty(result.Diagnostics);
+		Assert.Equal(
+			["Catalog.ErrorMatchExtensions.g.cs", "Ordering.ErrorMatchExtensions.g.cs"],
+			result.Results.Single().GeneratedSources
+				.Select(x => x.HintName)
+				.Where(x => x.EndsWith("MatchExtensions.g.cs"))
+				.Order()
+		);
 	}
 
 	[Fact]
@@ -900,7 +972,7 @@ public enum Gender
 
 			namespace Test;
 
-			internal static class MaritalStatusMatchExtensions
+			internal static class Container_MaritalStatusMatchExtensions
 			{
 				[MethodImpl(MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(

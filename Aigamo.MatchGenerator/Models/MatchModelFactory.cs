@@ -33,6 +33,22 @@ internal static class MatchModelFactory
 		return [.. levels.SelectMany(x => x.TypeParameters).Select(x => x.Name)];
 	}
 
+	// The target's name, prefixed by its containing types (outermost first) for a nested
+	// target: Container.MaritalStatus gets Container_MaritalStatusMatchExtensions. The
+	// extension class can't be nested, so it shares the namespace with every other
+	// generated class there, and the containing types keep same-named targets apart.
+	private static string GetExtensionClassName(INamedTypeSymbol type)
+	{
+		var names = new List<string>();
+		for (var current = type; current is not null; current = current.ContainingType)
+		{
+			names.Add(current.Name);
+		}
+		names.Reverse();
+
+		return string.Join("_", names) + Constants.MatchExtensionClassSuffix;
+	}
+
 	private static Accessibility Min(Accessibility left, Accessibility right)
 	{
 		return (Accessibility)Math.Min((int)left, (int)right);
@@ -83,13 +99,12 @@ internal static class MatchModelFactory
 			// shifts positions; named arguments are the only fully safe call style.)
 			.ToList();
 
-		var enumName = type.Name;
 		var namespaceName = type.ContainingNamespace.IsGlobalNamespace
 			? null
 			: type.ContainingNamespace.ToDisplayString();
 
 		return new MatchModel.Enum(
-			Name: enumName,
+			ExtensionClassName: GetExtensionClassName(type),
 			TypeName: type.ToDisplayString(s_typeNameFormat),
 			Namespace: namespaceName,
 			Accessibility: accessibility,
@@ -149,13 +164,12 @@ internal static class MatchModelFactory
 		// append-stable than the enum case — named arguments remain the safe call style.
 		var derived = GetDerivedTypes(type, compilation).Where(x => !x.IsAbstract).ToList();
 
-		var baseName = type.Name;
 		var namespaceName = type.ContainingNamespace.IsGlobalNamespace
 			? null
 			: type.ContainingNamespace.ToDisplayString();
 
 		return new MatchModel.Union(
-			Name: baseName,
+			ExtensionClassName: GetExtensionClassName(type),
 			TypeName: type.ToDisplayString(s_typeNameFormat),
 			Namespace: namespaceName,
 			Accessibility: accessibility,
