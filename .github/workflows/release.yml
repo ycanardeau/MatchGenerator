@@ -1,12 +1,21 @@
+# Publishes Aigamo.MatchGenerator to NuGet under the version taken from the tag created by `pnpm release`.
+# Release tags (vX.Y.Z) must point at a commit on main; prerelease tags (e.g. vX.Y.Z-alpha.N) may come from any branch.
+# Pushes use NuGet trusted publishing: a nuget.org policy for this repository and release.yml exchanges the job's OIDC token for a short-lived API key.
+
+name: Release
+
 on:
   push:
     tags:
     - "v[0-9]+.[0-9]+.[0-9]+"
+    - "v[0-9]+.[0-9]+.[0-9]+-*"
+
 permissions:
   contents: read
   id-token: write
+
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -16,25 +25,26 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 11.0.x
+    - name: Set VERSION variable from tag
+      run: echo "VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_ENV
     - name: Verify commit exists in origin/main
+      if: ${{ !contains(github.ref_name, '-') }}
       run: |
         git fetch --no-tags --prune --depth=1 origin +refs/heads/*:refs/remotes/origin/*
         git branch --remote --contains | grep origin/main
-    - name: Set VERSION variable from tag
-      run: echo "VERSION=${GITHUB_REF/refs\/tags\/v/}" >> $GITHUB_ENV
     - name: Build
       run: dotnet build --configuration Release /p:Version=${VERSION}
     - name: Test
       run: dotnet test --configuration Release /p:Version=${VERSION} --no-build
+    # The solution also packs the console app and the benchmarks, which are not published.
     - name: Pack
-      run: dotnet pack --configuration Release /p:Version=${VERSION} --no-build --output .
-    # NuGet trusted publishing: a nuget.org policy for this repository and release.yml exchanges the job's OIDC token for a short-lived API key.
+      run: dotnet pack --configuration Release /p:Version=${VERSION} --no-build --output artifacts
     - name: NuGet login
       id: login
       uses: NuGet/login@v1
       with:
         user: ${{ secrets.NUGET_USER }}
     - name: Push
-      run: dotnet nuget push Aigamo.MatchGenerator.${VERSION}.nupkg --source https://api.nuget.org/v3/index.json --api-key ${NUGET_API_KEY}
+      run: dotnet nuget push artifacts/Aigamo.MatchGenerator.${VERSION}.nupkg --source https://api.nuget.org/v3/index.json --api-key ${NUGET_API_KEY} --skip-duplicate
       env:
         NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}

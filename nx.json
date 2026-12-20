@@ -1,0 +1,13 @@
+{
+	"$schema": "./node_modules/nx/schemas/nx-schema.json",
+	"release": {
+		"projects": ["matchgenerator"],
+		"releaseTag": {
+			"strictPreid": false
+		},
+		"version": {
+			"versionActions": "tools/nx/bootstrap-version-actions.js"
+		}
+	},
+	"analytics": false
+}

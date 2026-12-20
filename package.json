@@ -1,0 +1,13 @@
+{
+	"name": "matchgenerator",
+	"version": "0.0.0-preview029",
+	"private": true,
+	"nx": {},
+	"scripts": {
+		"release": "nx release --skip-publish"
+	},
+	"devDependencies": {
+		"@nx/js": "23.2.1",
+		"nx": "23.2.1"
+	}
+}
