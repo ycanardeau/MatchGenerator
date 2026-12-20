@@ -57,28 +57,30 @@ internal class SourceGenerator : IIncrementalGenerator
 			ctx.AddSource(
 				"GenerateMatchAttribute.g.cs",
 				"""
-				using System;
-
 				namespace Aigamo.MatchGenerator;
 
 				[global::Microsoft.CodeAnalysis.EmbeddedAttribute]
-				[AttributeUsage(AttributeTargets.Class | AttributeTargets.Enum)]
-				internal sealed class GenerateMatchAttribute : Attribute;
+				[global::System.AttributeUsage(
+					global::System.AttributeTargets.Class | global::System.AttributeTargets.Enum
+				)]
+				internal sealed class GenerateMatchAttribute : global::System.Attribute;
 				"""
 			);
 
 			ctx.AddSource(
 				"GenerateMatchForAttribute.g.cs",
 				"""
-				using System;
-
 				namespace Aigamo.MatchGenerator;
 
 				[global::Microsoft.CodeAnalysis.EmbeddedAttribute]
-				[AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
-				internal sealed class GenerateMatchForAttribute(Type type) : Attribute
+				[global::System.AttributeUsage(
+					global::System.AttributeTargets.Assembly,
+					AllowMultiple = true
+				)]
+				internal sealed class GenerateMatchForAttribute(global::System.Type type)
+					: global::System.Attribute
 				{
-					public Type Type { get; } = type;
+					public global::System.Type Type { get; } = type;
 				}
 				"""
 			);
