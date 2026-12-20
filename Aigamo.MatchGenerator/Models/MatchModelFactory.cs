@@ -6,15 +6,17 @@ namespace Aigamo.MatchGenerator.Models;
 
 internal static class MatchModelFactory
 {
-	// Qualify a type by its containing types but not its namespace: a nested type renders
-	// as Container.MaritalStatus (or MaritalStatus.Single), a top-level type as its bare
-	// name. The generated extension class shares the target's namespace, so the namespace
-	// is redundant either way, but the containing types are needed to reference nested targets.
-	// Include type parameters so a generic base renders as Option<T> (and its cases as
-	// Option<T>.Some), matching how the extension class, which lives outside the type,
-	// must spell them.
+	// Fully qualify a type, global:: included: a nested type renders as
+	// global::Test.Container.MaritalStatus (or global::Test.MaritalStatus.Single). The
+	// generated extension class shares the target's namespace, but a bare or partly
+	// qualified name could still bind to a same-named type in that namespace or the global
+	// namespace (a case type named like a namespace, say), and a derived type need not share
+	// the base's namespace at all. Include type parameters so a generic base renders as
+	// global::Test.Option<T> (and its cases as global::Test.Option<T>.Some), matching how the
+	// extension class, which lives outside the type, must spell them.
 	private static readonly SymbolDisplayFormat s_typeNameFormat = new(
-		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypes,
+		globalNamespaceStyle: SymbolDisplayGlobalNamespaceStyle.Included,
+		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
 		genericsOptions: SymbolDisplayGenericsOptions.IncludeTypeParameters
 	);
 

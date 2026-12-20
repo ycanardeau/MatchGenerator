@@ -1,8 +1,8 @@
 namespace Aigamo.MatchGenerator.Models;
 
 // Name is the derived type's simple name, used for the parameter suffix (onSingle).
-// TypeName is qualified by containing types (MaritalStatus.Single for nested cases) so
-// the generated extension class, which lives outside the base type, can reference it.
+// TypeName is fully qualified (global::Test.MaritalStatus.Single) so the generated
+// extension class, which lives outside the base type, references it unambiguously.
 internal sealed record DerivedType(string Name, string TypeName);
 
 // ExtensionClassName is the generated class's name: the target's name, prefixed by its
@@ -10,8 +10,8 @@ internal sealed record DerivedType(string Name, string TypeName);
 // nested targets with the same name in one namespace (AddProduct.Error, ChangePrice.Error)
 // get two classes. The hint name adds the namespace, so targets with the same name in
 // different namespaces get two files.
-// TypeName is qualified by containing types (Container.MaritalStatus for a nested target)
-// so the generated extension class, which lives outside the target, can reference it.
+// TypeName is fully qualified (global::Test.Container.MaritalStatus) so the generated
+// extension class, which lives outside the target, references it unambiguously.
 [GenerateMatch]
 internal closed record MatchModel
 {

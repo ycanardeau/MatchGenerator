@@ -106,15 +106,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Gender value,
+					this global::Test.Gender value,
 					global::System.Func<U> Male,
 					global::System.Func<U> Female
 				)
 				{
 					return value switch
 					{
-						Gender.Male => Male(),
-						Gender.Female => Female(),
+						global::Test.Gender.Male => Male(),
+						global::Test.Gender.Female => Female(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -155,15 +155,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Gender value,
+					this global::Test.Gender value,
 					global::System.Func<U> onMale,
 					global::System.Func<U> onFemale
 				)
 				{
 					return value switch
 					{
-						Gender.Male => onMale(),
-						Gender.Female => onFemale(),
+						global::Test.Gender.Male => onMale(),
+						global::Test.Gender.Female => onFemale(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -214,15 +214,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Gender value,
+					this global::Test.Gender value,
 					global::System.Func<U> Male,
 					global::System.Func<U> Female
 				)
 				{
 					return value switch
 					{
-						Gender.Male => Male(),
-						Gender.Female => Female(),
+						global::Test.Gender.Male => Male(),
+						global::Test.Gender.Female => Female(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -263,15 +263,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Gender value,
+					this global::Gender value,
 					global::System.Func<U> Male,
 					global::System.Func<U> Female
 				)
 				{
 					return value switch
 					{
-						Gender.Male => Male(),
-						Gender.Female => Female(),
+						global::Gender.Male => Male(),
+						global::Gender.Female => Female(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -310,15 +310,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Gender value,
+					this global::Test.Gender value,
 					global::System.Func<U> Male,
 					global::System.Func<U> Female
 				)
 				{
 					return value switch
 					{
-						Gender.Male => Male(),
-						Gender.Female => Female(),
+						global::Test.Gender.Male => Male(),
+						global::Test.Gender.Female => Female(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -357,15 +357,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Gender value,
+					this global::Test.Gender value,
 					global::System.Func<U> Male,
 					global::System.Func<U> Female
 				)
 				{
 					return value switch
 					{
-						Gender.Male => Male(),
-						Gender.Female => Female(),
+						global::Test.Gender.Male => Male(),
+						global::Test.Gender.Female => Female(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -407,15 +407,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Container.Gender value,
+					this global::Test.Container.Gender value,
 					global::System.Func<U> Male,
 					global::System.Func<U> Female
 				)
 				{
 					return value switch
 					{
-						Container.Gender.Male => Male(),
-						Container.Gender.Female => Female(),
+						global::Test.Container.Gender.Male => Male(),
+						global::Test.Container.Gender.Female => Female(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -550,7 +550,7 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Color value,
+					this global::Test.Color value,
 					global::System.Func<U> Red,
 					global::System.Func<U> Green,
 					global::System.Func<U> Blue
@@ -558,9 +558,9 @@ public enum Gender
 				{
 					return value switch
 					{
-						Color.Red => Red(),
-						Color.Green => Green(),
-						Color.Blue => Blue(),
+						global::Test.Color.Red => Red(),
+						global::Test.Color.Green => Green(),
+						global::Test.Color.Blue => Blue(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -604,7 +604,7 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Visibility value,
+					this global::Test.Visibility value,
 					global::System.Func<U> None,
 					global::System.Func<U> Private,
 					global::System.Func<U> Internal,
@@ -613,10 +613,10 @@ public enum Gender
 				{
 					return value switch
 					{
-						Visibility.None => None(),
-						Visibility.Private => Private(),
-						Visibility.Internal => Internal(),
-						Visibility.Public => Public(),
+						global::Test.Visibility.None => None(),
+						global::Test.Visibility.Private => Private(),
+						global::Test.Visibility.Internal => Internal(),
+						global::Test.Visibility.Public => Public(),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -674,19 +674,19 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this MaritalStatus value,
-					global::System.Func<Single, U> Single,
-					global::System.Func<Married, U> Married,
-					global::System.Func<Divorced, U> Divorced,
-					global::System.Func<Widowed, U> Widowed
+					this global::Test.MaritalStatus value,
+					global::System.Func<global::Test.Single, U> Single,
+					global::System.Func<global::Test.Married, U> Married,
+					global::System.Func<global::Test.Divorced, U> Divorced,
+					global::System.Func<global::Test.Widowed, U> Widowed
 				)
 				{
 					return value switch
 					{
-						Single x => Single(x),
-						Married x => Married(x),
-						Divorced x => Divorced(x),
-						Widowed x => Widowed(x),
+						global::Test.Single x => Single(x),
+						global::Test.Married x => Married(x),
+						global::Test.Divorced x => Divorced(x),
+						global::Test.Widowed x => Widowed(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -725,19 +725,19 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this MaritalStatus value,
-					global::System.Func<Single, U> onSingle,
-					global::System.Func<Married, U> onMarried,
-					global::System.Func<Divorced, U> onDivorced,
-					global::System.Func<Widowed, U> onWidowed
+					this global::Test.MaritalStatus value,
+					global::System.Func<global::Test.Single, U> onSingle,
+					global::System.Func<global::Test.Married, U> onMarried,
+					global::System.Func<global::Test.Divorced, U> onDivorced,
+					global::System.Func<global::Test.Widowed, U> onWidowed
 				)
 				{
 					return value switch
 					{
-						Single x => onSingle(x),
-						Married x => onMarried(x),
-						Divorced x => onDivorced(x),
-						Widowed x => onWidowed(x),
+						global::Test.Single x => onSingle(x),
+						global::Test.Married x => onMarried(x),
+						global::Test.Divorced x => onDivorced(x),
+						global::Test.Widowed x => onWidowed(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -772,19 +772,19 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this MaritalStatus value,
-					global::System.Func<Single, U> Single,
-					global::System.Func<Married, U> Married,
-					global::System.Func<Divorced, U> Divorced,
-					global::System.Func<Widowed, U> Widowed
+					this global::MaritalStatus value,
+					global::System.Func<global::Single, U> Single,
+					global::System.Func<global::Married, U> Married,
+					global::System.Func<global::Divorced, U> Divorced,
+					global::System.Func<global::Widowed, U> Widowed
 				)
 				{
 					return value switch
 					{
-						Single x => Single(x),
-						Married x => Married(x),
-						Divorced x => Divorced(x),
-						Widowed x => Widowed(x),
+						global::Single x => Single(x),
+						global::Married x => Married(x),
+						global::Divorced x => Divorced(x),
+						global::Widowed x => Widowed(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -826,19 +826,19 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this MaritalStatus value,
-					global::System.Func<MaritalStatus.Single, U> Single,
-					global::System.Func<MaritalStatus.Married, U> Married,
-					global::System.Func<MaritalStatus.Divorced, U> Divorced,
-					global::System.Func<MaritalStatus.Widowed, U> Widowed
+					this global::Test.MaritalStatus value,
+					global::System.Func<global::Test.MaritalStatus.Single, U> Single,
+					global::System.Func<global::Test.MaritalStatus.Married, U> Married,
+					global::System.Func<global::Test.MaritalStatus.Divorced, U> Divorced,
+					global::System.Func<global::Test.MaritalStatus.Widowed, U> Widowed
 				)
 				{
 					return value switch
 					{
-						MaritalStatus.Single x => Single(x),
-						MaritalStatus.Married x => Married(x),
-						MaritalStatus.Divorced x => Divorced(x),
-						MaritalStatus.Widowed x => Widowed(x),
+						global::Test.MaritalStatus.Single x => Single(x),
+						global::Test.MaritalStatus.Married x => Married(x),
+						global::Test.MaritalStatus.Divorced x => Divorced(x),
+						global::Test.MaritalStatus.Widowed x => Widowed(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -877,19 +877,19 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this MaritalStatus value,
-					global::System.Func<Single, U> Single,
-					global::System.Func<Married, U> Married,
-					global::System.Func<Divorced, U> Divorced,
-					global::System.Func<Widowed, U> Widowed
+					this global::Test.MaritalStatus value,
+					global::System.Func<global::Test.Single, U> Single,
+					global::System.Func<global::Test.Married, U> Married,
+					global::System.Func<global::Test.Divorced, U> Divorced,
+					global::System.Func<global::Test.Widowed, U> Widowed
 				)
 				{
 					return value switch
 					{
-						Single x => Single(x),
-						Married x => Married(x),
-						Divorced x => Divorced(x),
-						Widowed x => Widowed(x),
+						global::Test.Single x => Single(x),
+						global::Test.Married x => Married(x),
+						global::Test.Divorced x => Divorced(x),
+						global::Test.Widowed x => Widowed(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -931,19 +931,19 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<U>(
-					this Container.MaritalStatus value,
-					global::System.Func<Container.Single, U> Single,
-					global::System.Func<Container.Married, U> Married,
-					global::System.Func<Container.Divorced, U> Divorced,
-					global::System.Func<Container.Widowed, U> Widowed
+					this global::Test.Container.MaritalStatus value,
+					global::System.Func<global::Test.Container.Single, U> Single,
+					global::System.Func<global::Test.Container.Married, U> Married,
+					global::System.Func<global::Test.Container.Divorced, U> Divorced,
+					global::System.Func<global::Test.Container.Widowed, U> Widowed
 				)
 				{
 					return value switch
 					{
-						Container.Single x => Single(x),
-						Container.Married x => Married(x),
-						Container.Divorced x => Divorced(x),
-						Container.Widowed x => Widowed(x),
+						global::Test.Container.Single x => Single(x),
+						global::Test.Container.Married x => Married(x),
+						global::Test.Container.Divorced x => Divorced(x),
+						global::Test.Container.Widowed x => Widowed(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -983,15 +983,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<T, U>(
-					this Option<T> value,
-					global::System.Func<Option<T>.Some, U> Some,
-					global::System.Func<Option<T>.None, U> None
+					this global::Test.Option<T> value,
+					global::System.Func<global::Test.Option<T>.Some, U> Some,
+					global::System.Func<global::Test.Option<T>.None, U> None
 				)
 				{
 					return value switch
 					{
-						Option<T>.Some x => Some(x),
-						Option<T>.None x => None(x),
+						global::Test.Option<T>.Some x => Some(x),
+						global::Test.Option<T>.None x => None(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -1031,15 +1031,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<T, U>(
-					this List<T> value,
-					global::System.Func<List<T>.Empty, U> Empty,
-					global::System.Func<List<T>.Cons, U> Cons
+					this global::Test.List<T> value,
+					global::System.Func<global::Test.List<T>.Empty, U> Empty,
+					global::System.Func<global::Test.List<T>.Cons, U> Cons
 				)
 				{
 					return value switch
 					{
-						List<T>.Empty x => Empty(x),
-						List<T>.Cons x => Cons(x),
+						global::Test.List<T>.Empty x => Empty(x),
+						global::Test.List<T>.Cons x => Cons(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -1079,15 +1079,15 @@ public enum Gender
 			{
 				[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
 				public static U Match<L, R, U>(
-					this Either<L, R> value,
-					global::System.Func<Either<L, R>.Left, U> Left,
-					global::System.Func<Either<L, R>.Right, U> Right
+					this global::Test.Either<L, R> value,
+					global::System.Func<global::Test.Either<L, R>.Left, U> Left,
+					global::System.Func<global::Test.Either<L, R>.Right, U> Right
 				)
 				{
 					return value switch
 					{
-						Either<L, R>.Left x => Left(x),
-						Either<L, R>.Right x => Right(x),
+						global::Test.Either<L, R>.Left x => Left(x),
+						global::Test.Either<L, R>.Right x => Right(x),
 						_ => throw new global::System.Diagnostics.UnreachableException(),
 					};
 				}
@@ -1195,6 +1195,39 @@ public enum Gender
 
 				public sealed record Single : MaritalStatus;
 				public sealed record Married : MaritalStatus;
+			}
+			"""
+		);
+
+		Assert.Empty(
+			compilation.GetDiagnostics().Where(d => d.Severity >= DiagnosticSeverity.Warning)
+		);
+	}
+
+	[Fact]
+	public void Generated_Code_References_Derived_Types_In_Other_Namespaces()
+	{
+		// The extension class lives in the base type's namespace, so a derived type declared
+		// elsewhere is only reachable through its fully qualified name.
+		var compilation = CompileWithGenerator(
+			"OtherNamespaces",
+			"""
+			using Aigamo.MatchGenerator;
+
+			namespace Shapes
+			{
+				[GenerateMatch]
+				public abstract record Shape;
+			}
+
+			namespace Shapes.Round
+			{
+				public sealed record Circle : Shapes.Shape;
+			}
+
+			namespace Shapes.Angular
+			{
+				public sealed record Square : Shapes.Shape;
 			}
 			"""
 		);
