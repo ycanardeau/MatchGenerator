@@ -1151,4 +1151,71 @@ public enum Gender
 
 		Assert.Equal(expected, actual);
 	}
+
+	private static CSharpCompilation CompileWithGenerator(
+		string assemblyName,
+		string source,
+		params MetadataReference[] references
+	)
+	{
+		var compilation = CSharpCompilation.Create(
+			assemblyName,
+			[CSharpSyntaxTree.ParseText(source)],
+			[
+				MetadataReference.CreateFromFile(typeof(object).Assembly.Location),
+				MetadataReference.CreateFromFile(typeof(Func<>).Assembly.Location),
+				.. references,
+			],
+			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+		);
+
+		CSharpGeneratorDriver
+			.Create(new SourceGenerator())
+			.RunGeneratorsAndUpdateCompilation(compilation, out var output, out _);
+
+		return (CSharpCompilation)output;
+	}
+
+	[Fact]
+	public void Attributes_Do_Not_Clash_Across_InternalsVisibleTo()
+	{
+		// Both assemblies get their own generated attributes. Without the attributes being
+		// embedded, Consumer would see Domain's internal copies too and report CS0436.
+		var domain = CompileWithGenerator(
+			"Domain",
+			"""
+			using Aigamo.MatchGenerator;
+
+			[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Consumer")]
+
+			namespace Domain;
+
+			[GenerateMatch]
+			internal enum Plan { Free, Pro }
+			"""
+		);
+		Assert.Empty(domain.GetDiagnostics().Where(d => d.Severity >= DiagnosticSeverity.Warning));
+
+		var consumer = CompileWithGenerator(
+			"Consumer",
+			"""
+			using Aigamo.MatchGenerator;
+			using Domain;
+
+			namespace Consumer;
+
+			[GenerateMatch]
+			internal enum Sort { Asc, Desc }
+
+			internal static class Uses
+			{
+				public static string Describe(Plan plan) =>
+					plan.Match(Free: () => "free", Pro: () => "pro");
+			}
+			""",
+			domain.ToMetadataReference()
+		);
+
+		Assert.Empty(consumer.GetDiagnostics().Where(d => d.Severity >= DiagnosticSeverity.Warning));
+	}
 }

@@ -50,6 +50,10 @@ internal class SourceGenerator : IIncrementalGenerator
 	{
 		context.RegisterPostInitializationOutput(ctx =>
 		{
+			// Marks the attributes below as visible only to this assembly, so an assembly that
+			// sees another's internals (InternalsVisibleTo) does not get two definitions (CS0436).
+			ctx.AddEmbeddedAttributeDefinition();
+
 			ctx.AddSource(
 				"GenerateMatchAttribute.g.cs",
 				"""
@@ -57,6 +61,7 @@ internal class SourceGenerator : IIncrementalGenerator
 
 				namespace Aigamo.MatchGenerator;
 
+				[global::Microsoft.CodeAnalysis.EmbeddedAttribute]
 				[AttributeUsage(AttributeTargets.Class | AttributeTargets.Enum)]
 				internal sealed class GenerateMatchAttribute : Attribute;
 				"""
@@ -69,6 +74,7 @@ internal class SourceGenerator : IIncrementalGenerator
 
 				namespace Aigamo.MatchGenerator;
 
+				[global::Microsoft.CodeAnalysis.EmbeddedAttribute]
 				[AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
 				internal sealed class GenerateMatchForAttribute(Type type) : Attribute
 				{
